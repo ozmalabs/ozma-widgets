@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="364" height="200" viewBox="0 0 364 200" role="img" aria-labelledby="title desc">
+  <title id="title">Room temperature card preview</title>
+  <desc id="desc">A dark rounded card showing Room temperature, 22.4 degrees Celsius, and a cool to warm indicator.</desc>
+  <rect x="1" y="1" width="362" height="198" rx="20" fill="#10212B" stroke="#38505C" stroke-width="2"/>
+  <text x="28" y="44" fill="#A8BBC4" font-family="sans-serif" font-size="16">ROOM TEMPERATURE</text>
+  <text x="28" y="117" fill="#F3F7F8" font-family="sans-serif" font-size="58" font-weight="650">22.4</text>
+  <text x="194" y="116" fill="#A8BBC4" font-family="sans-serif" font-size="23">°C</text>
+  <rect x="28" y="151" width="308" height="8" rx="4" fill="#29414C"/>
+  <rect x="28" y="151" width="187" height="8" rx="4" fill="#6ED8C1"/>
+  <circle cx="215" cy="155" r="9" fill="#F3F7F8" stroke="#6ED8C1" stroke-width="4"/>
+  <text x="28" y="183" fill="#A8BBC4" font-family="sans-serif" font-size="12">COOL</text>
+  <text x="306" y="183" fill="#A8BBC4" font-family="sans-serif" font-size="12">WARM</text>
+</svg>

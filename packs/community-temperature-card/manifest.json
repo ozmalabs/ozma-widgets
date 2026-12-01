@@ -1,0 +1,63 @@
+{
+  "id": "community-temperature-card",
+  "type": "widget_pack",
+  "name": "Community Temperature Card",
+  "version": "1.0.0",
+  "schema": "org.ozma.asset-pack/1",
+  "author": "Ozma Widgets contributors",
+  "description": "A compact, accessible Widget IR readout for a room temperature metric.",
+  "license": "MIT",
+  "tags": ["temperature", "metric", "number", "card", "telemetry"],
+  "capabilities": ["rendered_widget", "native_render"],
+  "permissions": [],
+  "preview": "assets/temperature-readout-preview.svg",
+  "provenance": {
+    "type": "original",
+    "author": "Ozma Widgets contributors",
+    "method": "authored",
+    "notes": "The widget IR, design source, and SVG preview were created for this community pack; no third-party code or artwork is included."
+  },
+  "confidence": "exact",
+  "widget_ir_schema": "org.ozma.widget-ir/1",
+  "widget_ids": ["temperature-readout"],
+  "assets": [
+    {
+      "id": "temperature-readout-ir",
+      "path": "widgets/temperature-readout.json",
+      "mime": "application/json",
+      "sha256": "050e3b4f56a0d0eeeb8751935aca860fa12c0d108e307f2e4194e851c8dc01d4",
+      "size": 1888,
+      "kind": "original",
+      "executable": false,
+      "sandbox": "none"
+    },
+    {
+      "id": "temperature-readout-source",
+      "path": "widgets/temperature-readout.source.json",
+      "mime": "application/json",
+      "sha256": "32495f44c3dd284c38775f798aaeea330acbd436fa94f106a370ad290c360678",
+      "size": 697,
+      "kind": "original",
+      "executable": false,
+      "sandbox": "none"
+    },
+    {
+      "id": "temperature-readout-preview",
+      "path": "assets/temperature-readout-preview.svg",
+      "mime": "image/svg+xml",
+      "sha256": "af52a8c5f5f14ea8b2d3a7615dad1b3b96533ddb8ba8965af243bb6b27706e74",
+      "size": 1125,
+      "kind": "preview",
+      "executable": false,
+      "sandbox": "none"
+    }
+  ],
+  "checksums": {
+    "algorithm": "sha256",
+    "files": {
+      "widgets/temperature-readout.json": "050e3b4f56a0d0eeeb8751935aca860fa12c0d108e307f2e4194e851c8dc01d4",
+      "widgets/temperature-readout.source.json": "32495f44c3dd284c38775f798aaeea330acbd436fa94f106a370ad290c360678",
+      "assets/temperature-readout-preview.svg": "af52a8c5f5f14ea8b2d3a7615dad1b3b96533ddb8ba8965af243bb6b27706e74"
+    }
+  }
+}

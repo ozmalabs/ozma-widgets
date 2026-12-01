@@ -1,0 +1,76 @@
+{
+  "id": "temperature-readout",
+  "kind": "number",
+  "role": "metric",
+  "label": "Room temperature",
+  "binding": {
+    "metric": "room.temperature",
+    "source": "telemetry",
+    "unit": "°C",
+    "value_type": "real",
+    "format": "0.0"
+  },
+  "domain": {
+    "min": -20,
+    "max": 50,
+    "thresholds": [
+      {"at": 18, "severity": "cool", "color": "#72B7E5"},
+      {"at": 26, "severity": "warm", "color": "#F0A35E"}
+    ]
+  },
+  "layout": {
+    "width": 1,
+    "height": 0.55,
+    "aspect_ratio": 1.82,
+    "zone": "content",
+    "responsive_priority": 1
+  },
+  "style": {
+    "theme": "core-dark",
+    "tokens": {
+      "surface": "#10212B",
+      "text": "#F3F7F8",
+      "muted": "#A8BBC4",
+      "accent": "#6ED8C1",
+      "corner_radius": 16
+    }
+  },
+  "typography": {
+    "intent": "numeric",
+    "size_px": 38,
+    "weight": 650
+  },
+  "accessibility": {
+    "label": "Room temperature",
+    "description": "Current room temperature in degrees Celsius.",
+    "role": "meter",
+    "reduced_motion": true
+  },
+  "source": {
+    "format": "org.ozma.community-widget-source/1",
+    "version": "1",
+    "source_hash": "32495f44c3dd284c38775f798aaeea330acbd436fa94f106a370ad290c360678",
+    "original": {
+      "id": "temperature-readout-source",
+      "path": "widgets/temperature-readout.source.json",
+      "mime": "application/json",
+      "sha256": "32495f44c3dd284c38775f798aaeea330acbd436fa94f106a370ad290c360678",
+      "size": 697,
+      "kind": "original",
+      "executable": false,
+      "sandbox": "none"
+    }
+  },
+  "assets": [
+    {
+      "id": "temperature-readout-preview",
+      "path": "assets/temperature-readout-preview.svg",
+      "mime": "image/svg+xml",
+      "sha256": "af52a8c5f5f14ea8b2d3a7615dad1b3b96533ddb8ba8965af243bb6b27706e74",
+      "size": 1125,
+      "kind": "preview",
+      "executable": false,
+      "sandbox": "none"
+    }
+  ]
+}

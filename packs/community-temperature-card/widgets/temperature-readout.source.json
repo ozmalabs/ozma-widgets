@@ -1,0 +1,26 @@
+{
+  "format": "org.ozma.community-widget-source/1",
+  "id": "temperature-readout",
+  "description": "A compact, accessible temperature readout for a room sensor.",
+  "design": {
+    "layout": "single value with label and unit",
+    "motion": "none",
+    "colors": {
+      "surface": "#10212B",
+      "text": "#F3F7F8",
+      "muted": "#A8BBC4",
+      "accent": "#6ED8C1"
+    }
+  },
+  "binding": {
+    "metric": "room.temperature",
+    "unit": "°C",
+    "value_type": "real"
+  },
+  "provenance": {
+    "type": "original",
+    "author": "Ozma Widgets contributors",
+    "method": "authored",
+    "notes": "Created for the Ozma Widgets repository; no third-party artwork or code is included."
+  }
+}
