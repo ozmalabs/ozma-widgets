@@ -65,14 +65,23 @@ screen-editor integration remains a separate Ozma consumer responsibility.
 
 ## Validation
 
-The copied Ozma licence/hash checker can check a manifest directly:
+From the repository root, in a Python 3.12 environment with `jsonschema==4.23.0`,
+run the same source checks as the [community workflow](.github/workflows/validate-packs.yml):
+
+```sh
+python scripts/validate_community_packs.py
+```
+
+Expect an OK line for `community-temperature-card` and an explicit skip for
+`retro-gauges`. The skip does not establish that a pack is installable.
+The separate licence/hash checker can check a manifest directly:
 
 ```sh
 python3 scripts/check_display_licenses.py \
-  --root . --mode published packs/<pack-id>/manifest.json
+  --root . --mode published packs/community-temperature-card/manifest.json
 ```
 
 The seeded first-party pack uses an AGPL-family licence and is intentionally
 not a community-published example; it requires its original first-party
 handling. The copied checker does not validate JSON Schema, render output, or
-produce an index. Those checks are planned for the repository's CI workflow.
+produce an index. The community workflow validates schemas and assets. Rendering, signing and index publication are separate.

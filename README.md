@@ -1,12 +1,11 @@
 # Ozma Widgets
 
 A free, open-source community source repository for Ozma UI components, widget
-packs, and themes built around the Ozma Widget IR. Browse and download packs at
-no charge. There are no paid listings, transactions, subscriptions, Connect
+packs, and themes built around the Ozma Widget IR. Use the [community temperature card](packs/community-temperature-card/manifest.json)
+as a source example. There are no paid listings, transactions, subscriptions, Connect
 account requirements, or dependency on a hosted backend.
 
-This repository is the proposed source of truth for contributed packs. Ozma
-can install a pack locally and keep using it offline. A public index and
+This repository contains source packs intended for local, offline use. A public index and
 release archives are planned publication artifacts; this draft does not yet
 generate or sign them.
 
@@ -32,5 +31,4 @@ before adding a pack. The source Ozma authoring guidance is summarized in
 ## Publication status
 
 Pull requests and pushes to the main branch run deterministic pack validation.
-This validation does not render packs or publish releases or an index. This
-checkout has no configured Git remote.
+This validation does not render packs or publish releases or an index. See [validation](PACK_FORMAT.md#validation) to repeat the source checks.
