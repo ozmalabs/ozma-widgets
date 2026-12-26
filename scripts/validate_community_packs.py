@@ -41,7 +41,7 @@ def safe_file(pack: Path, raw: object) -> tuple[str, Path]:
     if not isinstance(raw, str) or not raw or "\\" in raw:
         fail(f"{pack.name}: invalid asset path {raw!r}")
     path = PurePosixPath(raw)
-    if path.is_absolute() or any(part in ("", ".", "..") for part in path.parts) or ":" in path.parts[0]:
+    if not path.parts or path.is_absolute() or any(part in ("", ".", "..") for part in path.parts) or ":" in path.parts[0]:
         fail(f"{pack.name}: unsafe asset path {raw!r}")
     target = pack.joinpath(*path.parts)
     current = pack
@@ -103,6 +103,10 @@ def validate_pack(pack: Path) -> None:
         fail(f"{pack.name}: declared assets must exactly cover payload files (undeclared={sorted(payload-set(declared))}, missing={sorted(set(declared)-payload)})")
     if len(payload) > MAX_FILES or total > MAX_PACK_BYTES:
         fail(f"{pack.name}: pack exceeds file or total size limit")
+    if "preview" in manifest:
+        preview, _ = safe_file(pack, manifest["preview"])
+        if preview not in declared:
+            fail(f"{pack.name}: preview must reference a declared asset: {preview!r}")
     widget_ids = []
     for rel in sorted(payload):
         if rel.startswith("widgets/") and rel.endswith(".json") and not rel.endswith(".source.json"):
@@ -119,6 +123,15 @@ def validate_pack(pack: Path) -> None:
                 fail(f"{pack.name}: {rel} source.original must match a declared asset hash")
             if hashlib.sha256(source_path.read_bytes()).hexdigest() != source.get("source_hash", "").lower():
                 fail(f"{pack.name}: {rel} source_hash does not match its original file")
+            # Declared payload bytes and sizes were already verified above.
+            for field in ("assets", "fonts"):
+                for ref in ir.get(field, []):
+                    path, _ = safe_file(pack, ref["path"])
+                    asset = declared.get(path)
+                    if asset is None or ref["sha256"].lower() != asset["sha256"].lower():
+                        fail(f"{pack.name}: {rel} {field} reference {path!r} must match a declared asset hash")
+                    if "size" in ref and ref["size"] != asset["size"]:
+                        fail(f"{pack.name}: {rel} {field} reference {path!r} has incorrect size")
             widget_ids.append(ir.get("id"))
     if not widget_ids or manifest.get("widget_ids") != widget_ids:
         fail(f"{pack.name}: widget_ids must exactly match IDs in widgets/*.json IR files")
