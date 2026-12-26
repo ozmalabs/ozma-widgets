@@ -121,6 +121,8 @@ def validate_pack(pack: Path) -> None:
             source_asset = declared.get(source_rel)
             if source_asset is None or source_asset.get("sha256", "").lower() != original.get("sha256", "").lower():
                 fail(f"{pack.name}: {rel} source.original must match a declared asset hash")
+            if "size" in original and original["size"] != source_asset["size"]:
+                fail(f"{pack.name}: {rel} source.original has incorrect size")
             if hashlib.sha256(source_path.read_bytes()).hexdigest() != source.get("source_hash", "").lower():
                 fail(f"{pack.name}: {rel} source_hash does not match its original file")
             # Declared payload bytes and sizes were already verified above.

@@ -58,6 +58,41 @@ class OfflineAssets(unittest.TestCase):
         del self.manifest['preview'], self.ir['assets'], self.ir['fonts']
         self.validate()
 
+    def test_preview_path_is_not_an_asset_id(self):
+        self.manifest['preview'] = self.ir['assets'][0]['id']
+        with self.assertRaisesRegex(ValueError, 'cover'):
+            self.validate()
+
+    def test_case_mismatch_in_preview_or_ir_reference(self):
+        for field, obj, key in [('preview', self.manifest, 'preview'),
+                                ('assets', self.ir['assets'][0], 'path'),
+                                ('fonts', self.ir['fonts'][0], 'path')]:
+            with self.subTest(field=field):
+                with patch.dict(obj, {key: obj[key].upper()}):
+                    with self.assertRaisesRegex(ValueError, 'ASSETS/'):
+                        self.validate()
+
+    def test_mixed_case_font_with_optional_size(self):
+        font = self.asset('display', 'assets/Inter.woff2', b'demo', 'font', 'font/woff2')
+        self.manifest['assets'].append(font)
+        ref = dict(font)
+        del ref['size']
+        self.ir['fonts'].append(ref)
+        self.validate()
+
+    def test_original_size_must_match_when_supplied(self):
+        original = self.ir['source']['original']
+        original['size'] += 1
+        with self.assertRaisesRegex(ValueError, 'source.original.*size'):
+            self.validate()
+        del original['size']
+        self.validate()
+
+    def test_manifest_size_is_required(self):
+        del self.manifest['assets'][1]['size']
+        with self.assertRaisesRegex(ValueError, 'size mismatch'):
+            self.validate()
+
     def test_missing_preview(self):
         self.manifest['preview'] = 'assets/missing.svg'
         with self.assertRaisesRegex(ValueError, 'missing.svg'):

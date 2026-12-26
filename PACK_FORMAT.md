@@ -5,52 +5,44 @@ The metadata contract is the copied
 document uses [`ir-v1.schema.json`](schema/ir-v1.schema.json). The schemas are
 copied from the public Ozma repository and retain their original `$id` values.
 
-Each pack has this shape:
+For a complete community example, see the [temperature card manifest](packs/community-temperature-card/manifest.json)
+and its [Widget IR](packs/community-temperature-card/widgets/temperature-readout.json):
 
 ```text
-packs/<pack-id>/
+packs/community-temperature-card/
   manifest.json
-  widget-ir.json         # one or more IR documents, when applicable
-  LICENSE                # or another licence/notice file as required
-  preview.png            # optional; must exist if declared
-  assets/...
+  LICENSE
+  widgets/temperature-readout.json
+  widgets/temperature-readout.source.json
+  assets/temperature-readout-preview.svg
 ```
 
-The manifest requires a stable `id`, `type`, `name`, `version`, `schema`, and
-`license`. It should also include author, description, minimum Ozma/display
-versions, capabilities, permissions, tags, and truthful provenance. Every
-asset must have a pack-relative path, SHA-256, size, MIME type, and kind. Keep
-all required files in the repository or release archive; a manifest alone is
-not an installable widget pack.
+Set `id` to the directory name and `type` to `widget_pack`. Include `name`,
+`version`, `schema`, `license` and [provenance](CONTRIBUTING.md). Include author,
+description, minimum Ozma/display versions, capabilities, permissions and tags
+where applicable. Keep all required files in the pack. The community
+validator discovers `.json` files under `widgets/`, excluding `.source.json`.
+List their IR IDs in `widget_ids` in sorted path order. A root `widget-ir.json`
+alone does not count. Reference the original file in `source.original` and
+record its SHA-256 in `source.source_hash`. If you include `source.original.size`,
+it must match the declared byte size.
 
-Minimal metadata example (replace the hash and fields with real pack values):
+Declare every payload file in manifest `assets` with `id`, pack-relative `path`,
+`sha256`, byte `size`, `mime` and `kind`. Keep `manifest.json` and `LICENSE`
+outside that list. Use the same spelling and case in every reference. Avoid
+pairs like `Cover.svg` and `cover.svg`: a case-insensitive checkout may only
+retain one. Mixed-case names such as `fonts/Inter.woff2` are fine when used
+consistently.
 
-```json
-{
-  "id": "example-status",
-  "type": "widget_pack",
-  "name": "Example Status",
-  "version": "1.0.0",
-  "schema": "org.ozma.asset-pack/1",
-  "license": "Apache-2.0",
-  "author": "contributor-id",
-  "provenance": {
-    "type": "original",
-    "author": "contributor-id",
-    "method": "authored"
-  },
-  "assets": [
-    {
-      "id": "widget-ir",
-      "path": "widget-ir.json",
-      "mime": "application/json",
-      "sha256": "<64 lowercase hex characters>",
-      "kind": "original",
-      "size": 123
-    }
-  ]
-}
-```
+- `preview` is optional. If present, use a declared file path such as
+  `assets/temperature-readout-preview.svg`, not the asset ID or a remote URL.
+- Widget IR `assets` and `fonts` are optional. For each entry, match the
+  declared path and SHA-256. Its `size` may be omitted; if supplied it must
+  match. The manifest still needs the byte size, including zero for empty files.
+- For ordinary non-executable references, set `"executable": false` explicitly
+  as in the card. The copied IR schema otherwise applies its sandbox condition
+  even when that flag is absent. `sandbox` may be omitted with explicit `false`.
+  See [contribution rules](CONTRIBUTING.md) for executable assets.
 
 The existing Ozma package reader accepts additional manifest fields. Keep
 extensions documented and namespaced where possible. Never require an
@@ -58,7 +50,7 @@ extensions documented and namespaced where possible. Never require an
 pack contents.
 
 The current `AssetRepository.install()` path verifies and stores pack files;
-it does not itself parse `widget-ir.json`, register its widgets with every
+it does not itself parse Widget IR, register its widgets with every
 renderer, or make a pack's components appear automatically in every screen.
 This repository format preserves and validates the IR payload. Renderer and
 screen-editor integration remains a separate Ozma consumer responsibility.
@@ -69,6 +61,7 @@ From the repository root, in a Python 3.12 environment with `jsonschema==4.23.0`
 run the same source checks as the [community workflow](.github/workflows/validate-packs.yml):
 
 ```sh
+python -m unittest discover -s scripts -p test_offline_assets.py
 python scripts/validate_community_packs.py
 ```
 
